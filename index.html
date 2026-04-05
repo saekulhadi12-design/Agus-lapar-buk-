@@ -1,0 +1,141 @@
+
+		<!DOCTYPE html>
+		<html lang="en">
+		<head>
+			<meta charset="UTF-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+			
+			<style>
+body { 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 100vh; 
+  background-color: #f3f4f6;
+}
+.container { 
+  background: white; 
+  padding: 2rem; 
+  border-radius: 1rem; 
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
+  text-align: center;
+}
+</style>
+			
+			<script>
+				// INTERCEPT CONSOLE LOGS
+				const originalLog = console.log;
+				const originalWarn = console.warn;
+				const originalError = console.error;
+				const originalClear = console.clear;
+
+				function sendToParent(type, args) {
+					const message = args.map(arg => {
+						try {
+							return typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg);
+						} catch(e) {
+							return '[Circular Object]';
+						}
+					}).join(' ');
+					window.parent.postMessage({ type: 'console', level: type, payload: message }, '*');
+				}
+
+				console.log = (...args) => { originalLog(...args); sendToParent('log', args); };
+				console.warn = (...args) => { originalWarn(...args); sendToParent('warn', args); };
+				console.error = (...args) => { originalError(...args); sendToParent('error', args); };
+				console.clear = () => { originalClear(); window.parent.postMessage({ type: 'console-clear' }, '*'); };
+
+				window.onerror = function(message, source, lineno, colno, error) {
+					sendToParent('error', [message + (lineno ? ' (line ' + lineno + ')' : '')]);
+				};
+			</script>
+		</head>
+		<body>
+			<!DOCTYPE html>  <html lang="id">  
+  <head>  
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>ahayy 🗿</title>  <style>  
+  body{  
+    margin:0;  
+      font-family:Arial, sans-serif;  
+        background:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470') no-repeat center/cover;  
+          min-height:100vh;  
+            color:white;  
+            }  
+              
+              .container{  
+                backdrop-filter: blur(15px);  
+                  background: rgba(255,255,255,0.15);  
+                    border-radius:20px;  
+                      padding:30px;  
+                        width:90%;  
+                          max-width:550px;  
+                            margin:50px auto;  
+                            }  
+                              
+                              h1{  
+                                text-align:center;  
+                                }  
+                                  
+                                  input, select, textarea{  
+                                    width:100%;  
+                                      padding:10px;  
+                                        margin:10px 0;  
+                                          border-radius:10px;  
+                                            border:none;  
+                                            }  
+                                              
+                                              button{  
+                                                width:100%;  
+                                                  padding:12px;  
+                                                    border:none;  
+                                                      border-radius:15px;  
+                                                        background:linear-gradient(45deg,#00ff88,#00cc66);  
+                                                          color:white;  
+                                                            font-weight:bold;  
+                                                              cursor:pointer;  
+                                                              }  
+                                                              </style>  </head>  <body>  <div class="container">  
+                                                              <h1>MAN MAKAN MAN MAKAN MAKAN 🗿</h1>  <form id="iscForm">  <label>naspad Padang enak wok</label>
+                                                              <input type="text" required>
+
+                                                              <label>rate seberapa enak seblak dan mie ayam 😋</label>
+                                                              <input type="number" required>
+
+                                                              <label>ahayy</label>
+                                                              <select required>
+
+                                                                <option value="">Pilih menu</option>  
+                                                                  <option>Nasi Padang</option>  
+                                                                    <option>Nasi Goreng</option>  
+                                                                      <option>Mie Ayam</option>  
+                                                                      </select>  <label>komentar jujur kalian coy 🗿</label>
+
+                                                                      <textarea required></textarea>  <button type="submit">Kirim kocak kalo kagak gw bom rumah lu 🗿</button>
+
+                                                                      </form>  
+                                                                      </div>  <script>  
+                                                                      document.getElementById("iscForm").onsubmit = function(e){  
+                                                                        e.preventDefault();  
+                                                                          alert("Pesanan kamu sudah dikirim 🗿");  
+                                                                          }  
+                                                                          </script>  </body>  
+                                                                          </html>
+			<script>
+				try {
+					
+const btn = document.getElementById('btn');
+if (btn) {
+  btn.addEventListener('click', () => {
+    alert('Button clicked! 🚀');
+  });
+}
+
+				} catch (err) {
+					console.error(err.message || err);
+				}
+			</script>
+		</body>
+		</html>
+	
